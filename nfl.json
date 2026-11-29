@@ -27,10 +27,14 @@
     {
       "ymd": "2026-11-15",
       "opponent": "Green Bay Packers"
+    },
+    {
+      "ymd": "2026-11-29",
+      "opponent": "Atlanta Falcons"
     }
   ],
-  "gameYmd": "2026-11-22",
-  "won": false,
-  "opponent": "San Francisco 49ers",
-  "checked": "2026-11-23T08:32:50Z"
+  "gameYmd": "2026-11-29",
+  "won": true,
+  "opponent": "Atlanta Falcons",
+  "checked": "2026-11-29T22:51:39Z"
 }
