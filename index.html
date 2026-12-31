@@ -389,8 +389,11 @@
 
   /* ------------------------------------------------ The long view */
   /* Closed by default. The app's whole posture is "wear it if it's easy", so the
-     depth is here to open if you want it and to sit quietly if you don't. */
-  .longview { margin-top: 14px; padding-top: 0; border-top: 1px solid rgba(var(--day-rgb), 0.25); }
+     depth is here to open if you want it and to sit quietly if you don't.
+     It sits with today's colour — immediately under the hero — so the reason for
+     the day is on the first screen, not below the week and the verse. */
+  .why-panel { padding: 4px 16px 8px; }
+  .longview { margin-top: 0; padding-top: 0; }
   .longview summary {
     cursor: pointer; list-style: none; text-align: center;
     min-height: 44px; display: flex; align-items: center; justify-content: center;
@@ -528,6 +531,19 @@
         <div class="tagline" id="swTag"></div>
         <div class="flannel" id="swFlannel" hidden>🍂 Add a flannel if it works</div>
       </div>
+      <div class="panel why-panel">
+        <!-- The long view: real astronomy, the colour's history, and a line of
+             public-domain poetry. Closed by default — this app is a nudge, not a
+             reading list. Open it or don't. It lives with today's colour so the
+             reason for the day is beside the shirt, not further down the page. -->
+        <details class="longview" id="longView">
+          <summary><span>Why this colour, today</span></summary>
+          <p class="lv-thread" id="lvThread"></p>
+          <p class="lv-sky" id="lvSky"></p>
+          <p class="lv-history" id="lvHistory"></p>
+          <blockquote class="lv-line" id="lvLine"></blockquote>
+        </details>
+      </div>
       <div class="theme-banner" id="themeBanner"></div>
       <div class="outfit">
         <div class="fit-shades" id="fitShades"></div>
@@ -546,17 +562,6 @@
         <div class="verse" id="verse"></div>
         <div class="verse-tail" id="verseTail"></div>
         <div class="verse-wx" id="verseWx"></div>
-
-        <!-- The long view: real astronomy, the colour's history, and a line of
-             public-domain poetry. Closed by default — this app is a nudge, not a
-             reading list. Open it or don't. -->
-        <details class="longview" id="longView">
-          <summary><span>Why this colour, today</span></summary>
-          <p class="lv-thread" id="lvThread"></p>
-          <p class="lv-sky" id="lvSky"></p>
-          <p class="lv-history" id="lvHistory"></p>
-          <blockquote class="lv-line" id="lvLine"></blockquote>
-        </details>
       </div>
       <div class="panel">
         <div class="month-bar">
@@ -1399,7 +1404,7 @@ function meaningFor(date, r, lat) {
 // The build number, in one place. It renders beside the wordmark and in the footer, and it is
 // the service worker's cache name too — so the number a person can read is provably the build
 // their browser cached. The suite asserts those two stay equal; bump it on every ship.
-const VERSION = "v33";
+const VERSION = "v34";
 
 const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
