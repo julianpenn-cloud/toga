@@ -493,6 +493,18 @@ function run() {
     eq(lv.tagName, "DETAILS", "it should be a details element so it needs no script");
     ok(!lv.hasAttribute("open"), "the long view should start closed");
   });
+  test("the long view sits with today's colour, before the week", () => {
+    // The reason for the day belongs with the shirt, not below the week and the verse.
+    const sw = doc.getElementById("swatch");
+    const lv = doc.getElementById("longView");
+    const week = doc.getElementById("week");
+    const verse = doc.getElementById("verse");
+    ok(sw.compareDocumentPosition(lv) & Node.DOCUMENT_POSITION_FOLLOWING, "the long view should follow the colour card");
+    ok(lv.compareDocumentPosition(week) & Node.DOCUMENT_POSITION_FOLLOWING, "the long view should come before the week");
+    ok(lv.compareDocumentPosition(verse) & Node.DOCUMENT_POSITION_FOLLOWING, "the long view should come before the verse");
+    const card = sw.getBoundingClientRect(), why = lv.getBoundingClientRect();
+    ok(why.top >= card.bottom - 2, "the long view should sit under the colour card");
+  });
 
   // ---------------------------------------------------------------- readability
   group("readability · the daily paper stays legible");
